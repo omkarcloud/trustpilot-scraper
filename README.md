@@ -38,7 +38,7 @@ This is a well built product, and your search for the best Trustpilot Scraper AP
 ## Quick Start
 
 ```bash
-curl -X GET "https://trustpilot-scraper.omkar.cloud/trustpilot/companies/search?query=porkbun" \
+curl -X GET "https://trustpilot-scraper-api.omkar.cloud/trustpilot/companies/search?query=porkbun" \
   -H "API-Key: YOUR_API_KEY"
 ```
 
@@ -73,7 +73,7 @@ pip install requests
 import requests
 
 response = requests.get(
-    "https://trustpilot-scraper.omkar.cloud/trustpilot/companies/search",
+    "https://trustpilot-scraper-api.omkar.cloud/trustpilot/companies/search",
     params={"query": "porkbun"},
     headers={"API-Key": "YOUR_API_KEY"}
 )
@@ -87,7 +87,7 @@ print(response.json())
 ### Company Search
 
 ```
-GET https://trustpilot-scraper.omkar.cloud/trustpilot/companies/search
+GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/companies/search
 ```
 
 Search companies by keyword with optional filters for location, rating, claimed status, and minimum reviews.
@@ -110,7 +110,7 @@ Search companies by keyword with optional filters for location, rating, claimed 
 import requests
 
 response = requests.get(
-    "https://trustpilot-scraper.omkar.cloud/trustpilot/companies/search",
+    "https://trustpilot-scraper-api.omkar.cloud/trustpilot/companies/search",
     params={"query": "porkbun"},
     headers={"API-Key": "YOUR_API_KEY"}
 )
@@ -189,7 +189,7 @@ print(response.json())
 ### Company Details
 
 ```
-GET https://trustpilot-scraper.omkar.cloud/trustpilot/companies/details
+GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/companies/details
 ```
 
 Get a full Trustpilot company profile by domain — rating distribution, language breakdown, similar companies, category rankings, and the latest reviews.
@@ -207,7 +207,7 @@ Get a full Trustpilot company profile by domain — rating distribution, languag
 import requests
 
 response = requests.get(
-    "https://trustpilot-scraper.omkar.cloud/trustpilot/companies/details",
+    "https://trustpilot-scraper-api.omkar.cloud/trustpilot/companies/details",
     params={"domain": "porkbun.com"},
     headers={"API-Key": "YOUR_API_KEY"}
 )
@@ -362,7 +362,7 @@ Returns 40+ fields including about text, full category hierarchy with rank, rati
 ### Company Reviews
 
 ```
-GET https://trustpilot-scraper.omkar.cloud/trustpilot/companies/reviews
+GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/companies/reviews
 ```
 
 Paginate every review on a company's profile with filters for verification, replies, rating, time range, language, and keyword.
@@ -388,7 +388,7 @@ Paginate every review on a company's profile with filters for verification, repl
 import requests
 
 response = requests.get(
-    "https://trustpilot-scraper.omkar.cloud/trustpilot/companies/reviews",
+    "https://trustpilot-scraper-api.omkar.cloud/trustpilot/companies/reviews",
     params={"domain": "porkbun.com", "rating_is": "4,5"},
     headers={"API-Key": "YOUR_API_KEY"}
 )
@@ -407,7 +407,7 @@ print(response.json())
   "per_page": 20,
   "current_page": 1,
   "total_pages": 1041,
-  "next": "https://trustpilot-scraper.omkar.cloud/trustpilot/companies/reviews?domain=porkbun.com&page=2",
+  "next": "https://trustpilot-scraper-api.omkar.cloud/trustpilot/companies/reviews?domain=porkbun.com&page=2",
   "previous": null,
   "reviews": [
     {
@@ -447,7 +447,7 @@ print(response.json())
 ### Companies by Category
 
 ```
-GET https://trustpilot-scraper.omkar.cloud/trustpilot/categories/companies
+GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/categories/companies
 ```
 
 List companies in a category with optional filters for rating, claimed status, country, sub-categories, and sort order.
@@ -472,7 +472,7 @@ List companies in a category with optional filters for rating, claimed status, c
 import requests
 
 response = requests.get(
-    "https://trustpilot-scraper.omkar.cloud/trustpilot/categories/companies",
+    "https://trustpilot-scraper-api.omkar.cloud/trustpilot/categories/companies",
     params={"category_id": "software_company"},
     headers={"API-Key": "YOUR_API_KEY"}
 )
@@ -491,7 +491,7 @@ print(response.json())
   "per_page": 20,
   "current_page": 1,
   "total_pages": 500,
-  "next": "https://trustpilot-scraper.omkar.cloud/trustpilot/categories/companies?category_id=software_company&page=2",
+  "next": "https://trustpilot-scraper-api.omkar.cloud/trustpilot/categories/companies?category_id=software_company&page=2",
   "previous": null,
   "companies": [
     {
@@ -548,7 +548,7 @@ print(response.json())
 ### Category Search
 
 ```
-GET https://trustpilot-scraper.omkar.cloud/trustpilot/categories/search
+GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/categories/search
 ```
 
 Search categories by keyword.
@@ -566,7 +566,7 @@ Search categories by keyword.
 import requests
 
 response = requests.get(
-    "https://trustpilot-scraper.omkar.cloud/trustpilot/categories/search",
+    "https://trustpilot-scraper-api.omkar.cloud/trustpilot/categories/search",
     params={"query": "gamin"},
     headers={"API-Key": "YOUR_API_KEY"}
 )
@@ -624,7 +624,7 @@ print(response.json())
 ### Category Details
 
 ```
-GET https://trustpilot-scraper.omkar.cloud/trustpilot/categories/details
+GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/categories/details
 ```
 
 Get the full landing-page payload for a category — current category info, parent/root hierarchy, related categories, top companies, newest companies, and recently reviewed companies.
@@ -642,7 +642,7 @@ Get the full landing-page payload for a category — current category info, pare
 import requests
 
 response = requests.get(
-    "https://trustpilot-scraper.omkar.cloud/trustpilot/categories/details",
+    "https://trustpilot-scraper-api.omkar.cloud/trustpilot/categories/details",
     params={"category_id": "software_company"},
     headers={"API-Key": "YOUR_API_KEY"}
 )
@@ -734,7 +734,7 @@ print(response.json())
 ### Recently Reviewed Companies in Category
 
 ```
-GET https://trustpilot-scraper.omkar.cloud/trustpilot/categories/recently-reviewed-companies
+GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/categories/recently-reviewed-companies
 ```
 
 List companies in a category sorted by most recent reviews.
@@ -752,7 +752,7 @@ List companies in a category sorted by most recent reviews.
 import requests
 
 response = requests.get(
-    "https://trustpilot-scraper.omkar.cloud/trustpilot/categories/recently-reviewed-companies",
+    "https://trustpilot-scraper-api.omkar.cloud/trustpilot/categories/recently-reviewed-companies",
     params={"category_id": "software_company"},
     headers={"API-Key": "YOUR_API_KEY"}
 )
@@ -811,7 +811,7 @@ print(response.json())
 ### Newest Companies in Category
 
 ```
-GET https://trustpilot-scraper.omkar.cloud/trustpilot/categories/new-companies
+GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/categories/new-companies
 ```
 
 List companies most recently added to a category.
@@ -829,7 +829,7 @@ List companies most recently added to a category.
 import requests
 
 response = requests.get(
-    "https://trustpilot-scraper.omkar.cloud/trustpilot/categories/new-companies",
+    "https://trustpilot-scraper-api.omkar.cloud/trustpilot/categories/new-companies",
     params={"category_id": "clothing_store"},
     headers={"API-Key": "YOUR_API_KEY"}
 )
@@ -864,7 +864,7 @@ print(response.json())
 ### Reviewer Reviews
 
 ```
-GET https://trustpilot-scraper.omkar.cloud/trustpilot/reviewers/reviews
+GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/reviewers/reviews
 ```
 
 Get every review written by a specific reviewer, paginated. Each review carries the full company context.
@@ -883,7 +883,7 @@ Get every review written by a specific reviewer, paginated. Each review carries 
 import requests
 
 response = requests.get(
-    "https://trustpilot-scraper.omkar.cloud/trustpilot/reviewers/reviews",
+    "https://trustpilot-scraper-api.omkar.cloud/trustpilot/reviewers/reviews",
     params={"reviewer_id": "5415d9df00006400018a6f6c"},
     headers={"API-Key": "YOUR_API_KEY"}
 )
@@ -902,7 +902,7 @@ print(response.json())
   "per_page": 20,
   "current_page": 1,
   "total_pages": 3,
-  "next": "https://trustpilot-scraper.omkar.cloud/trustpilot/reviewers/reviews?reviewer_id=5415d9df00006400018a6f6c&page=2",
+  "next": "https://trustpilot-scraper-api.omkar.cloud/trustpilot/reviewers/reviews?reviewer_id=5415d9df00006400018a6f6c&page=2",
   "previous": null,
   "reviews": [
     {
@@ -950,7 +950,7 @@ print(response.json())
 ### Reviewer Details
 
 ```
-GET https://trustpilot-scraper.omkar.cloud/trustpilot/reviewers/details
+GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/reviewers/details
 ```
 
 Get a reviewer's profile (name, country, total reviews, reads, likes, verification status) without their reviews.
@@ -968,7 +968,7 @@ Get a reviewer's profile (name, country, total reviews, reads, likes, verificati
 import requests
 
 response = requests.get(
-    "https://trustpilot-scraper.omkar.cloud/trustpilot/reviewers/details",
+    "https://trustpilot-scraper-api.omkar.cloud/trustpilot/reviewers/details",
     params={"reviewer_id": "5415d9df00006400018a6f6c"},
     headers={"API-Key": "YOUR_API_KEY"}
 )
@@ -1004,7 +1004,7 @@ print(response.json())
 ### All Products and Categories
 
 ```
-GET https://trustpilot-scraper.omkar.cloud/trustpilot/all-products-and-categories
+GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/all-products-and-categories
 ```
 
 Returns URLs for the full datasets — all 1.6M+ company profiles and 3.6K+ categories on Trustpilot — as downloadable JSON. Updated monthly on the 16th. Perfect for bulk enrichment, building lookup tables, or seeding a database.
@@ -1019,7 +1019,7 @@ No parameters required.
 import requests
 
 response = requests.get(
-    "https://trustpilot-scraper.omkar.cloud/trustpilot/all-products-and-categories",
+    "https://trustpilot-scraper-api.omkar.cloud/trustpilot/all-products-and-categories",
     headers={"API-Key": "YOUR_API_KEY"}
 )
 
@@ -1048,7 +1048,7 @@ print(response.json())
 
 ```python
 response = requests.get(
-    "https://trustpilot-scraper.omkar.cloud/trustpilot/companies/search",
+    "https://trustpilot-scraper-api.omkar.cloud/trustpilot/companies/search",
     params={"query": "porkbun"},
     headers={"API-Key": "YOUR_API_KEY"}
 )
