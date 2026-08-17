@@ -1,211 +1,132 @@
-# Trustpilot Scraper API
+<p align="center">
+  <img src="https://raw.githubusercontent.com/omkarcloud/botasaurus/master/images/mascot.png" alt="trustpilot scraper" />
+</p>
+<div align="center" style="margin-top: 0;">
+  <h1>✨ Trustpilot Scraper 🤖</h1>
+  <p><strong>Scrape Trustpilot companies, reviews, ratings, and categories in real time — plus every company's emails, phones, and social profiles. Clean JSON, no blocks, no proxies.</strong></p>
+</div>
+<em>
+  <h5 align="center">(Programming Language - Python 3)</h5>
+</em>
+<p align="center">
+  <a href="#">
+    <img alt="trustpilot-scraper forks" src="https://img.shields.io/github/forks/omkarcloud/trustpilot-scraper?style=for-the-badge" />
+  </a>
+  <a href="#">
+    <img alt="Repo stars" src="https://img.shields.io/github/stars/omkarcloud/trustpilot-scraper?style=for-the-badge&color=yellow" />
+  </a>
+</p>
+<p align="center">
+  <img src="https://views.whatilearened.today/views/github/omkarcloud/trustpilot-scraper.svg" width="80px" height="28px" alt="View" />
+</p>
 
-Scrape Trustpilot companies, profiles, reviews, categories, and reviewer history via a simple REST API. 200 free requests/month, no credit card required.
+Trustpilot Scraper turns any of Trustpilot's [1.6M+ company profiles](https://rpi-api-assets.s3.amazonaws.com/products.json) into clean JSON, pulled live — no blocks, no proxies to manage. Search companies by keyword, get full profiles with rating distributions, paginate every review, browse categories, and pull a reviewer's full history — all via one API.
 
-## Key Features
+Every company profile also comes with the contacts found on its website — emails, phone numbers, social profiles, and the technologies it runs — crawled by our open-source [Website Email Contact Scraper](https://github.com/omkarcloud/website-email-contact-scraper). Trustpilot lists at most one email and one phone per company; the contact crawl typically finds far more, each with source pages and an official/unofficial flag.
 
-- Search companies, get full profiles, paginate every review, browse categories, and pull a reviewer's full history — all via 1 API.
-- 200 free queries per month. No credit card required.
+For reviews, Trustpilot itself stops serving them after page 10 — when you paginate past that, we automatically combine multiple filters (stars, language, dates, verified, replies) behind the scenes to keep the reviews coming, giving you more reviews than Trustpilot provides on its own.
 
-Here's a sample response from **Company Search**:
+- **Rated Excellent — 4.6 based on 25 reviews** on [Trustpilot](https://www.trustpilot.com/review/omkar.cloud). Our open source work is sponsored by [1000+ devs on GitHub](https://github.com/sponsors/omkarcloud).
+
+[![Try the Trustpilot Scraper API in the live playground — free, no signup](https://img.shields.io/badge/%E2%96%B6%20Playground-Run%20a%20live%20request%2C%20free-brightgreen?style=for-the-badge)](https://www.omkar.cloud/tools/trustpilot-scraper-api/playground?utm_source=github&utm_medium=cpc&utm_content=badge)
+
+[![Free Plan: 200 requests per month](https://img.shields.io/badge/Free%20tier-200%20requests%2Fmonth-blue?style=for-the-badge)](#pricing)
+
+The same scraper is also available on **Apify** and **RapidAPI**:
+
+[![Run on Apify](https://img.shields.io/badge/Run%20on-Apify-blue)](https://apify.com/omkar-cloud/trustpilot-scraper) [![Run on RapidAPI](https://img.shields.io/badge/Run%20on-RapidAPI-blue?logo=rapidapi)](https://rapidapi.com/pradeepbardiya13/api/trustpilot-scraper)
+
+## Example: Trustpilot Company Data in One Request
+
+One request to the company details API:
+
+```
+GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/companies/details?domain=porkbun.com
+```
 
 ```json
 {
   "company_id": "5ae853788050d70001019ac3",
   "name": "Porkbun",
-  "domain": "porkbun.com",
-  "link": "https://www.trustpilot.com/review/porkbun.com",
-  "logo": "https://s3-eu-west-1.amazonaws.com/tpd/logos/5ae853788050d70001019ac3/0x0.png",
-  "reviews": 23332,
-  "rating": 4.9,
-  "country": "United States",
+  "rating": 4.8,
+  "reviews": 26268,
   "website": "https://porkbun.com",
+  "website_contacts": {
+    "domain": "porkbun.com",
+    "emails": [
+      {
+        "value": "support@porkbun.com",
+        "sources": ["https://porkbun.com/"],
+        "is_likely_official": true
+      }
+    ],
+    "phones": [
+      {
+        "value": "+18557675286",
+        "sources": ["https://porkbun.com/"],
+        "is_likely_official": true
+      }
+    ],
+    "twitters": [
+      { "value": "https://x.com/Porkbun", "is_likely_official": true }
+    ],
+    "facebooks": [
+      { "value": "https://www.facebook.com/PorkbunLLC", "is_likely_official": true }
+    ],
+    "instagrams": [
+      { "value": "https://www.instagram.com/porkbundomains", "is_likely_official": true }
+    ],
+    "youtubes": [
+      { "value": "https://www.youtube.com/channel/UCXe05A3Wp-qFsszt-CHCxyQ", "is_likely_official": true }
+    ],
+    "githubs": [
+      { "value": "https://github.com/porkbundomains", "is_likely_official": true }
+    ],
+    "technologies": [
+      { "name": "Bootstrap", "categories": ["UI frameworks"] },
+      { "name": "Cart Functionality", "categories": ["Ecommerce"] }
+    ]
+  },
   "email": "support@porkbun.com",
   "phone": "855-767-5286",
-  "is_most_relevant": false
-}
-```
-
-## Get API Key
-
-Create an account at [omkar.cloud](https://www.omkar.cloud/auth/sign-up?redirect=/api-key) to get your API key.
-
-It takes just 2 minutes to sign up. You get 200 free requests every month for detailed Trustpilot data.
-
-This is a well built product, and your search for the best Trustpilot Scraper API ends right here.
-
-
-## Quick Start
-
-```bash
-curl -X GET "https://trustpilot-scraper-api.omkar.cloud/trustpilot/companies/search?query=porkbun" \
-  -H "API-Key: YOUR_API_KEY"
-```
-
-```json
-{
-  "count": 3,
-  "per_page": 10,
-  "current_page": 1,
-  "total_pages": 1,
-  "companies": [
-    {
-      "company_id": "5ae853788050d70001019ac3",
-      "name": "Porkbun",
-      "domain": "porkbun.com",
-      "link": "https://www.trustpilot.com/review/porkbun.com",
-      "reviews": 23332,
-      "rating": 4.9,
-      "country": "United States",
-      "website": "https://porkbun.com"
-    }
-  ]
-}
-```
-
-## Quick Start (Python)
-
-```bash
-pip install requests
-```
-
-```python
-import requests
-
-response = requests.get(
-    "https://trustpilot-scraper-api.omkar.cloud/trustpilot/companies/search",
-    params={"query": "porkbun"},
-    headers={"API-Key": "YOUR_API_KEY"}
-)
-
-print(response.json())
-```
-
-
-## API Reference
-
-### Company Search
-
-```
-GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/companies/search
-```
-
-Search companies by keyword with optional filters for location, rating, claimed status, and minimum reviews.
-
-#### Parameters
-
-| Parameter | Required | Default | Description |
-|-----------|----------|---------|-------------|
-| `query` | Yes | — | Keyword or company name to search for. |
-| `page` | No | `1` | Page number (10 companies per page). |
-| `location` | No | — | Filter by location (e.g. `New York`, `London`). |
-| `min_reviews` | No | — | Minimum review count: `25`, `50`, `100`, `250`, `500`. |
-| `min_rating` | No | — | Minimum rating: `3`, `4`, `4.5`. |
-| `claimed_only` | No | — | Set `true` to return only claimed profiles. |
-| `locale` | No | `en-US` | Trustpilot locale code (e.g. `en-GB`, `de-DE`). |
-
-#### Example
-
-```python
-import requests
-
-response = requests.get(
-    "https://trustpilot-scraper-api.omkar.cloud/trustpilot/companies/search",
-    params={"query": "porkbun"},
-    headers={"API-Key": "YOUR_API_KEY"}
-)
-
-print(response.json())
-```
-
-#### Response
-
-<details>
-<summary>Sample Response (click to expand)</summary>
-
-```json
-{
-  "count": 3,
-  "per_page": 10,
-  "current_page": 1,
-  "total_pages": 1,
-  "next": null,
-  "previous": null,
-  "companies": [
-    {
-      "company_id": "5ae853788050d70001019ac3",
-      "name": "Porkbun",
-      "domain": "porkbun.com",
-      "link": "https://www.trustpilot.com/review/porkbun.com",
-      "logo": "https://s3-eu-west-1.amazonaws.com/tpd/logos/5ae853788050d70001019ac3/0x0.png",
-      "reviews": 23332,
-      "rating": 4.9,
-      "rating_stars_to_show": 5,
-      "address": "21370 SW Langer Farms Parkway, Suite 142-429, Sherwood, 97140, United States",
-      "detailed_address": {
-        "address": "21370 SW Langer Farms Parkway, Suite 142-429",
-        "city": "Sherwood",
-        "postal_code": "97140",
-        "country": "United States"
-      },
-      "country": "United States",
-      "website": "https://porkbun.com",
-      "email": "support@porkbun.com",
-      "phone": "855-767-5286",
-      "is_most_relevant": false,
-      "categories": [
-        {
-          "category_id": "dns_provider",
-          "category_name": "DNS Provider",
-          "category_link": "https://www.trustpilot.com/categories/dns_provider"
-        },
-        {
-          "category_id": "web_hosting_service",
-          "category_name": "Web Hosting Company",
-          "category_link": "https://www.trustpilot.com/categories/web_hosting_service"
-        }
-      ]
-    }
-  ],
+  "domain": "porkbun.com",
+  "link": "https://www.trustpilot.com/review/porkbun.com",
+  "about_company": "Porkbun — the best domain name registrar that offers everything you need to create your digital identity, all at the lowest prices around! ...",
+  "country": "US",
   "categories": [
     {
       "category_id": "dns_provider",
       "category_name": "DNS Provider",
-      "category_link": "https://www.trustpilot.com/categories/dns_provider"
-    },
-    {
-      "category_id": "web_hosting_service",
-      "category_name": "Web Hosting Company",
-      "category_link": "https://www.trustpilot.com/categories/web_hosting_service"
+      "company_rank": 6,
+      "company_count": 27
     }
-  ]
+  ],
+  "is_claimed": true,
+  "is_verified_company": true,
+  "average_days_to_reply": 3.97,
+  "rating_distribution": { "1": 479, "2": 173, "3": 316, "4": 1208, "5": 24092 },
+  "ai_summary": {
+    "summary_text": "Looking at 6,880 reviews, reviewers overwhelmingly had a great experience with this company. Customers frequently praise the exceptionally straightforward website navigation, clean user interface, and very affordable, highly transparent pricing structure. ..."
+  }
 }
 ```
 
-</details>
+*Trimmed for readability — the full response has 40+ fields including similar companies, review language distribution, verification flags, reply stats, and the latest reviews. See the [sample response](#company-details) in the API reference.*
 
----
+The `email` and `phone` fields are all Trustpilot itself lists. `website_contacts` goes further: we crawl the company's website with our open-source **[Website Email Contact Scraper](https://github.com/omkarcloud/website-email-contact-scraper)** and return every email, phone number, social profile, and technology found on it.
 
-### Company Details
+**[Run this exact request in the Playground — no signup, no key →](https://www.omkar.cloud/tools/trustpilot-scraper-api/playground?utm_source=github&utm_medium=cpc&utm_content=example)**
 
-```
-GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/companies/details
-```
+The playground comes prefilled with this request and runs it against the live API in your browser. The JSON it returns is identical to what the API returns.
 
-Get a full Trustpilot company profile by domain — rating distribution, language breakdown, similar companies, category rankings, and the latest reviews.
+## Start Getting Data in Minutes
 
-#### Parameters
-
-| Parameter | Required | Default | Description |
-|-----------|----------|---------|-------------|
-| `domain` | Yes | — | Company website domain (e.g. `porkbun.com`). |
-| `locale` | No | `en-US` | Trustpilot locale code. |
-
-#### Example
+Python and Node.js integration examples are available for every endpoint in the playground, so you can get Trustpilot data in minutes instead of days.
 
 ```python
 import requests
 
+# Scrape a Trustpilot company profile with website contacts
 response = requests.get(
     "https://trustpilot-scraper-api.omkar.cloud/trustpilot/companies/details",
     params={"domain": "porkbun.com"},
@@ -215,9 +136,27 @@ response = requests.get(
 print(response.json())
 ```
 
-#### Response Fields
+## API Reference
 
-Returns 40+ fields including about text, full category hierarchy with rank, rating distribution (1-5 breakdown), review language distribution, similar companies with trust scores, verification flags, reply stats, and the latest reviews.
+All endpoints are GET requests against `https://trustpilot-scraper-api.omkar.cloud`, authenticated with the `API-Key` header, returning JSON.
+
+### Company Details
+
+▶ [Try it live in the Playground →](https://www.omkar.cloud/tools/trustpilot-scraper-api/playground?utm_source=github&utm_medium=cpc&utm_content=endpoint-details)
+
+```
+GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/companies/details?domain=porkbun.com
+```
+
+Full company profile by domain — plus the contacts found on the company's website.
+
+| Parameter | Required | Default | Description |
+|-----------|----------|---------|-------------|
+| `domain` | Yes | — | Company website domain (e.g. `porkbun.com`) or Trustpilot review link. |
+| `website_contacts_crawl_mode` | No | `homepage` | Contact-enrichment crawl depth: `homepage` (scan the website's homepage), `deep` (also crawl its top contact-like pages — contact, about, careers, blog), or `off` (skip the crawl and omit `website_contacts`). |
+| `locale` | No | `en-US` | Trustpilot locale code. |
+
+Returns 40+ fields: the company's website and its contacts (`website_contacts`), rating distribution, AI review summary, category rankings, similar companies, review language distribution, verification flags, reply stats, and the latest reviews.
 
 <details>
 <summary>Sample Response (click to expand)</summary>
@@ -226,34 +165,62 @@ Returns 40+ fields including about text, full category hierarchy with rank, rati
 {
   "company_id": "5ae853788050d70001019ac3",
   "name": "Porkbun",
+  "rating": 4.8,
+  "reviews": 26268,
+  "website": "https://porkbun.com",
+  "website_contacts": {
+    "domain": "porkbun.com",
+    "title": "Porkbun: Domain Names, Web Hosting, Email & More",
+    "emails": [
+      {
+        "value": "support@porkbun.com",
+        "sources": ["https://porkbun.com/"],
+        "is_likely_official": true
+      }
+    ],
+    "phones": [
+      {
+        "value": "+18557675286",
+        "sources": ["https://porkbun.com/"],
+        "is_likely_official": true
+      }
+    ],
+    "twitters": [
+      { "value": "https://x.com/Porkbun", "sources": ["https://porkbun.com/"], "is_likely_official": true }
+    ],
+    "facebooks": [
+      { "value": "https://www.facebook.com/PorkbunLLC", "sources": ["https://porkbun.com/"], "is_likely_official": true }
+    ],
+    "instagrams": [
+      { "value": "https://www.instagram.com/porkbundomains", "sources": ["https://porkbun.com/"], "is_likely_official": true }
+    ],
+    "youtubes": [
+      { "value": "https://www.youtube.com/channel/UCXe05A3Wp-qFsszt-CHCxyQ", "sources": ["https://porkbun.com/"], "is_likely_official": true }
+    ],
+    "githubs": [
+      { "value": "https://github.com/porkbundomains", "sources": ["https://porkbun.com/"], "is_likely_official": true }
+    ],
+    "technologies": [
+      { "name": "Bootstrap", "versions": ["5", "3.3.7"], "categories": ["UI frameworks"] },
+      { "name": "Cart Functionality", "versions": [], "categories": ["Ecommerce"] },
+      { "name": "Font Awesome", "versions": ["6.5.2"], "categories": ["Font scripts"] }
+    ],
+    "error": null
+  },
+  "email": "support@porkbun.com",
+  "phone": "855-767-5286",
   "domain": "porkbun.com",
   "logo": "https://s3-eu-west-1.amazonaws.com/tpd/logos/5ae853788050d70001019ac3/0x0.png",
   "link": "https://www.trustpilot.com/review/porkbun.com",
   "about_company": "Porkbun — the best domain name registrar that offers everything you need to create your digital identity, all at the lowest prices around! ...",
-  "reviews": 23565,
-  "rating": 4.8,
   "rating_stars_to_show": 5,
   "address": "21370 SW Langer Farms Parkway, Suite 142-429, Sherwood, 97140, US",
-  "detailed_address": {
-    "address": "21370 SW Langer Farms Parkway, Suite 142-429",
-    "city": "Sherwood",
-    "postal_code": "97140",
-    "country": "US"
-  },
   "country": "US",
-  "website": "https://porkbun.com",
-  "email": "support@porkbun.com",
-  "phone": "855-767-5286",
   "category_hierarchy": [
     {
       "category_id": "electronics_technology",
       "category_name": "Electronics & Technology",
       "category_link": "https://www.trustpilot.com/categories/electronics_technology"
-    },
-    {
-      "category_id": "internet_software",
-      "category_name": "Internet & Software",
-      "category_link": "https://www.trustpilot.com/categories/internet_software"
     },
     {
       "category_id": "dns_provider",
@@ -282,47 +249,34 @@ Returns 40+ fields including about text, full category hierarchy with rank, rati
       "company_id": "4bdc7fea000064000505ccdb",
       "company_name": "SiteGround",
       "company_link": "https://www.trustpilot.com/review/www.siteground.com",
-      "logo": "https://s3-eu-west-1.amazonaws.com/tpd/logos/4bdc7fea000064000505ccdb/0x0.png",
       "reviews": 28638,
       "trust_score": 4.9,
       "rating_stars_to_show": 5
-    },
-    {
-      "company_id": "580cbf960000ff0005966f44",
-      "company_name": "Hostinger",
-      "company_link": "https://www.trustpilot.com/review/hostinger.com",
-      "logo": "https://s3-eu-west-1.amazonaws.com/tpd/logos/580cbf960000ff0005966f44/0x0.png",
-      "reviews": 67294,
-      "trust_score": 4.7,
-      "rating_stars_to_show": 4.5
     }
   ],
   "is_claimed": true,
   "is_closed": false,
-  "is_temporarily_closed": false,
   "is_verified_company": true,
-  "is_verified_by_google": false,
   "is_verified_payment_method": true,
   "is_actively_collecting_reviews": true,
   "uses_paid_trustpilot_features": true,
-  "average_days_to_reply": 5.68,
+  "average_days_to_reply": 3.97,
   "negative_reviews_count": 128,
-  "negative_reviews_count_with_replies": 128,
   "negative_reviews_reply_percent": 100,
   "rating_distribution": {
-    "1": 433,
-    "2": 160,
-    "3": 292,
-    "4": 1075,
-    "5": 21605
+    "1": 479,
+    "2": 173,
+    "3": 316,
+    "4": 1208,
+    "5": 24092
   },
   "review_language_distribution": {
     "en": { "language_name": "English", "reviews": 20818 },
     "es": { "language_name": "Spanish", "reviews": 249 },
-    "fr": { "language_name": "French", "reviews": 48 },
-    "de": { "language_name": "German", "reviews": 35 },
-    "pt": { "language_name": "Portuguese", "reviews": 40 },
-    "zh": { "language_name": "Chinese", "reviews": 25 }
+    "de": { "language_name": "German", "reviews": 35 }
+  },
+  "ai_summary": {
+    "summary_text": "Looking at 6,880 reviews, reviewers overwhelmingly had a great experience with this company. Customers frequently praise the exceptionally straightforward website navigation, clean user interface, and very affordable, highly transparent pricing structure. ..."
   },
   "initial_reviews": [
     {
@@ -333,23 +287,81 @@ Returns 40+ fields including about text, full category hierarchy with rank, rati
       "rating": 5,
       "language": "en",
       "is_verified": true,
-      "is_pending": false,
       "source": "Automatic Feedback Service",
       "published_at_date": "2026-05-12T08:19:05.000Z",
       "experience_date": "2026-05-12T00:00:00.000Z",
       "likes_count": 0,
       "company_reply": null,
-      "company_reply_date": null,
       "reviewer": {
         "id": "6a02c6585f73f9784aaca4c3",
         "profile_link": "https://www.trustpilot.com/users/6a02c6585f73f9784aaca4c3",
         "name": "Alan Poquette",
         "country_code": "US",
-        "is_verified": false,
-        "avatar_url": null,
-        "total_reviews": 1,
-        "reviews_on_this_company": 1
+        "total_reviews": 1
       }
+    }
+  ]
+}
+```
+
+</details>
+
+---
+
+### Company Search
+
+▶ [Try it live in the Playground — no key needed →](https://www.omkar.cloud/tools/trustpilot-scraper-api/playground?utm_source=github&utm_medium=cpc&utm_content=endpoint-search)
+
+```
+GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/companies/search?query=porkbun
+```
+
+Search companies by keyword with optional filters.
+
+| Parameter | Required | Default | Description |
+|-----------|----------|---------|-------------|
+| `query` | Yes | — | Keyword or company name to search for. |
+| `page` | No | `1` | Page number (10 companies per page). |
+| `location` | No | — | Filter by location (e.g. `New York`, `London`). |
+| `min_reviews` | No | — | Minimum review count: `25`, `50`, `100`, `250`, `500`. |
+| `min_rating` | No | — | Minimum rating: `3`, `4`, `4.5`. |
+| `claimed_only` | No | — | Set `true` to return only claimed profiles. |
+| `locale` | No | `en-US` | Trustpilot locale code (e.g. `en-GB`, `de-DE`). |
+
+<details>
+<summary>Sample Response (click to expand)</summary>
+
+```json
+{
+  "count": 3,
+  "per_page": 10,
+  "current_page": 1,
+  "total_pages": 1,
+  "next": null,
+  "previous": null,
+  "companies": [
+    {
+      "company_id": "5ae853788050d70001019ac3",
+      "name": "Porkbun",
+      "domain": "porkbun.com",
+      "link": "https://www.trustpilot.com/review/porkbun.com",
+      "logo": "https://s3-eu-west-1.amazonaws.com/tpd/logos/5ae853788050d70001019ac3/0x0.png",
+      "reviews": 26268,
+      "rating": 4.8,
+      "rating_stars_to_show": 5,
+      "address": "21370 SW Langer Farms Parkway, Suite 142-429, Sherwood, 97140, United States",
+      "country": "United States",
+      "website": "https://porkbun.com",
+      "email": "support@porkbun.com",
+      "phone": "855-767-5286",
+      "is_most_relevant": false,
+      "categories": [
+        {
+          "category_id": "dns_provider",
+          "category_name": "DNS Provider",
+          "category_link": "https://www.trustpilot.com/categories/dns_provider"
+        }
+      ]
     }
   ]
 }
@@ -361,17 +373,17 @@ Returns 40+ fields including about text, full category hierarchy with rank, rati
 
 ### Company Reviews
 
+▶ [Try it live in the Playground →](https://www.omkar.cloud/tools/trustpilot-scraper-api/playground?utm_source=github&utm_medium=cpc&utm_content=endpoint-reviews)
+
 ```
-GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/companies/reviews
+GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/companies/reviews?domain=porkbun.com
 ```
 
-Paginate every review on a company's profile with filters for verification, replies, rating, time range, language, and keyword.
-
-#### Parameters
+Paginate every review on a company's profile with filters. Trustpilot itself serves at most 10 pages per filter combination — when you request a page beyond 10, we automatically combine multiple filters (stars, language, dates, verified, replies, sort) behind the scenes to keep serving reviews.
 
 | Parameter | Required | Default | Description |
 |-----------|----------|---------|-------------|
-| `domain` | Yes | — | Company website domain (e.g. `porkbun.com`). |
+| `domain` | Yes | — | Company website domain or Trustpilot review link. |
 | `page` | No | `1` | Page number (20 reviews per page). |
 | `verified_only` | No | — | Set `true` for verified reviews only. |
 | `has_company_reply` | No | — | Set `true` for reviews with company replies. |
@@ -381,22 +393,6 @@ Paginate every review on a company's profile with filters for verification, repl
 | `rating_is` | No | — | Filter by rating (comma-separated), e.g. `4,5`. |
 | `lang` | No | — | Filter by review language (e.g. `en`, `es`). |
 | `locale` | No | `en-US` | Trustpilot locale code. |
-
-#### Example
-
-```python
-import requests
-
-response = requests.get(
-    "https://trustpilot-scraper-api.omkar.cloud/trustpilot/companies/reviews",
-    params={"domain": "porkbun.com", "rating_is": "4,5"},
-    headers={"API-Key": "YOUR_API_KEY"}
-)
-
-print(response.json())
-```
-
-#### Response
 
 <details>
 <summary>Sample Response (click to expand)</summary>
@@ -414,7 +410,7 @@ print(response.json())
       "review_id": "6a02b8c44ce6aa9b8bbd1824",
       "review_link": "https://www.trustpilot.com/reviews/6a02b8c44ce6aa9b8bbd1824",
       "title": "Found what I needed quickly",
-      "text": "Found what I needed quickly. Rates were displayed without hidden fees or any nonsense. Reddit gives high recommendation for pork bun, and it shows why when you go to their site. I am not yet ready to launch my website, but when I am, I definitely plan to take advantage of further offerings of pork bun.",
+      "text": "Found what I needed quickly. Rates were displayed without hidden fees or any nonsense. Reddit gives high recommendation for pork bun, and it shows why when you go to their site.",
       "rating": 5,
       "language": "en",
       "is_verified": true,
@@ -431,7 +427,6 @@ print(response.json())
         "name": "Dr Az",
         "country_code": "US",
         "is_verified": false,
-        "avatar_url": null,
         "total_reviews": 1,
         "reviews_on_this_company": 1
       }
@@ -444,15 +439,72 @@ print(response.json())
 
 ---
 
+### Reviewer Details & Reviewer Reviews
+
+```
+GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/reviewers/details?reviewer_id=5415d9df00006400018a6f6c
+GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/reviewers/reviews?reviewer_id=5415d9df00006400018a6f6c&page=1
+```
+
+A reviewer's profile (name, country, total reviews, reads, likes, verification), and every review they've written — paginated 20 per page, each carrying the full company context. Take `reviewer_id` (the last segment of any Trustpilot user URL), `locale`, and (for reviews) `page`.
+
+<details>
+<summary>Sample Response (click to expand)</summary>
+
+```json
+{
+  "count": 46,
+  "per_page": 20,
+  "current_page": 1,
+  "total_pages": 3,
+  "next": "https://trustpilot-scraper-api.omkar.cloud/trustpilot/reviewers/reviews?reviewer_id=5415d9df00006400018a6f6c&page=2",
+  "previous": null,
+  "reviews": [
+    {
+      "review_id": "69faa320fad7b347c8823ab4",
+      "review_link": "https://www.trustpilot.com/reviews/69faa320fad7b347c8823ab4",
+      "title": "Disgusting treatment",
+      "text": "Hi Trader Joe's Team, I wanted to raise a complaint about a recent experience at one of your San Francisco stores...",
+      "rating": 1,
+      "language": "en",
+      "is_verified": false,
+      "source": "Organic",
+      "published_at_date": "2026-05-06T04:10:40.000Z",
+      "company": {
+        "company_id": "5ae22514270ddd0001984483",
+        "company_name": "Trader Joe's",
+        "domain": "www.traderjoes.com",
+        "company_link": "https://www.trustpilot.com/review/www.traderjoes.com",
+        "reviews_on_this_company": 1
+      }
+    }
+  ],
+  "reviewer": {
+    "reviewer_id": "5415d9df00006400018a6f6c",
+    "profile_link": "https://www.trustpilot.com/users/5415d9df00006400018a6f6c",
+    "name": "Stuart Penfold",
+    "country_code": "GB",
+    "is_verified": false,
+    "total_reviews": 46,
+    "total_reads_count": 10295,
+    "total_likes_count": 21
+  }
+}
+```
+
+</details>
+
+---
+
 ### Companies by Category
 
+▶ [Try it live in the Playground →](https://www.omkar.cloud/tools/trustpilot-scraper-api/playground?utm_source=github&utm_medium=cpc&utm_content=endpoint-category-companies)
+
 ```
-GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/categories/companies
+GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/categories/companies?category_id=software_company
 ```
 
-List companies in a category with optional filters for rating, claimed status, country, sub-categories, and sort order.
-
-#### Parameters
+List companies in a category with optional filters.
 
 | Parameter | Required | Default | Description |
 |-----------|----------|---------|-------------|
@@ -465,22 +517,6 @@ List companies in a category with optional filters for rating, claimed status, c
 | `country_code` | No | — | Alpha-2 country code (e.g. `US`, `GB`). |
 | `location` | No | — | City filter (e.g. `San Francisco`). |
 | `locale` | No | `en-US` | Trustpilot locale code. |
-
-#### Example
-
-```python
-import requests
-
-response = requests.get(
-    "https://trustpilot-scraper-api.omkar.cloud/trustpilot/categories/companies",
-    params={"category_id": "software_company"},
-    headers={"API-Key": "YOUR_API_KEY"}
-)
-
-print(response.json())
-```
-
-#### Response
 
 <details>
 <summary>Sample Response (click to expand)</summary>
@@ -499,32 +535,17 @@ print(response.json())
       "name": "SiteGround",
       "domain": "www.siteground.com",
       "link": "https://www.trustpilot.com/review/www.siteground.com",
-      "logo": "https://s3-eu-west-1.amazonaws.com/tpd/screenshotlogo-domain/4bdc7fea000064000505ccdb/198x149.png",
       "reviews": 28638,
       "rating": 4.9,
       "rating_stars_to_show": 5,
-      "address": "700 N. Fairfax St, Suite 614, Alexandria, VA, 22314, United States",
-      "detailed_address": {
-        "address": "700 N. Fairfax St, Suite 614",
-        "city": "Alexandria, VA",
-        "postal_code": "22314",
-        "country": "United States"
-      },
       "country": "United States",
       "website": "https://www.siteground.com",
-      "email": null,
-      "phone": null,
       "is_most_relevant": true,
       "categories": [
         {
           "category_id": "web_hosting_service",
           "category_name": "Web Hosting Company",
           "category_link": "https://www.trustpilot.com/categories/web_hosting_service"
-        },
-        {
-          "category_id": "software_company",
-          "category_name": "Software Company",
-          "category_link": "https://www.trustpilot.com/categories/software_company"
         }
       ]
     }
@@ -545,112 +566,13 @@ print(response.json())
 
 ---
 
-### Category Search
-
-```
-GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/categories/search
-```
-
-Search categories by keyword.
-
-#### Parameters
-
-| Parameter | Required | Default | Description |
-|-----------|----------|---------|-------------|
-| `query` | Yes | — | Keyword to search categories by. |
-| `locale` | No | `en-US` | Trustpilot locale code. |
-
-#### Example
-
-```python
-import requests
-
-response = requests.get(
-    "https://trustpilot-scraper-api.omkar.cloud/trustpilot/categories/search",
-    params={"query": "gamin"},
-    headers={"API-Key": "YOUR_API_KEY"}
-)
-
-print(response.json())
-```
-
-#### Response
-
-<details>
-<summary>Sample Response (click to expand)</summary>
-
-```json
-{
-  "count": 5,
-  "results": [
-    {
-      "category_id": "gaming_service_provider",
-      "category_name": "Gaming service Provider",
-      "category_link": "https://www.trustpilot.com/categories/gaming_service_provider",
-      "root_category_id": "events_entertainment"
-    },
-    {
-      "category_id": "baby_store",
-      "category_name": "Baby Store",
-      "category_link": "https://www.trustpilot.com/categories/baby_store",
-      "root_category_id": "shopping_fashion"
-    },
-    {
-      "category_id": "gaming",
-      "category_name": "Gaming",
-      "category_link": "https://www.trustpilot.com/categories/gaming",
-      "root_category_id": "events_entertainment"
-    },
-    {
-      "category_id": "payment_service",
-      "category_name": "Payment Service",
-      "category_link": "https://www.trustpilot.com/categories/payment_service",
-      "root_category_id": "business_services"
-    },
-    {
-      "category_id": "online_marketplace",
-      "category_name": "Online Marketplace",
-      "category_link": "https://www.trustpilot.com/categories/online_marketplace",
-      "root_category_id": "shopping_fashion"
-    }
-  ]
-}
-```
-
-</details>
-
----
-
 ### Category Details
 
 ```
-GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/categories/details
+GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/categories/details?category_id=software_company
 ```
 
-Get the full landing-page payload for a category — current category info, parent/root hierarchy, related categories, top companies, newest companies, and recently reviewed companies.
-
-#### Parameters
-
-| Parameter | Required | Default | Description |
-|-----------|----------|---------|-------------|
-| `category_id` | Yes | — | Category ID (e.g. `software_company`). |
-| `locale` | No | `en-US` | Trustpilot locale code. |
-
-#### Example
-
-```python
-import requests
-
-response = requests.get(
-    "https://trustpilot-scraper-api.omkar.cloud/trustpilot/categories/details",
-    params={"category_id": "software_company"},
-    headers={"API-Key": "YOUR_API_KEY"}
-)
-
-print(response.json())
-```
-
-#### Response
+The full landing-page payload for a category — current category info, parent/root hierarchy, related categories, top companies, newest companies, and recently reviewed companies. Takes `category_id` (required) and `locale`.
 
 <details>
 <summary>Sample Response (click to expand)</summary>
@@ -682,19 +604,12 @@ print(response.json())
     "parent_category": null,
     "company_count": 47255
   },
-  "child_categories": [],
   "related_categories": [
     {
       "category_id": "computer_software_store",
       "category_name": "Computer Software Store",
       "category_link": "https://www.trustpilot.com/categories/computer_software_store",
       "company_count": 1884
-    },
-    {
-      "category_id": "dns_provider",
-      "category_name": "DNS Provider",
-      "category_link": "https://www.trustpilot.com/categories/dns_provider",
-      "company_count": 355
     }
   ],
   "companies": [
@@ -703,7 +618,6 @@ print(response.json())
       "name": "Jersey Watch",
       "domain": "jerseywatch.com",
       "link": "https://www.trustpilot.com/review/jerseywatch.com",
-      "logo": "https://s3-eu-west-1.amazonaws.com/tpd/screenshotlogo-domain/5c0aad580b068b0001e14acb/198x149.png",
       "reviews": 1077,
       "rating": 5,
       "rating_stars_to_show": 5,
@@ -731,76 +645,36 @@ print(response.json())
 
 ---
 
-### Recently Reviewed Companies in Category
+### Category Search
+
+▶ [Try it live in the Playground →](https://www.omkar.cloud/tools/trustpilot-scraper-api/playground?utm_source=github&utm_medium=cpc&utm_content=endpoint-category-search)
 
 ```
-GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/categories/recently-reviewed-companies
+GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/categories/search?query=gaming
 ```
 
-List companies in a category sorted by most recent reviews.
-
-#### Parameters
-
-| Parameter | Required | Default | Description |
-|-----------|----------|---------|-------------|
-| `category_id` | Yes | — | Category ID. |
-| `locale` | No | `en-US` | Trustpilot locale code. |
-
-#### Example
-
-```python
-import requests
-
-response = requests.get(
-    "https://trustpilot-scraper-api.omkar.cloud/trustpilot/categories/recently-reviewed-companies",
-    params={"category_id": "software_company"},
-    headers={"API-Key": "YOUR_API_KEY"}
-)
-
-print(response.json())
-```
-
-#### Response
+Search categories by keyword. Takes `query` (required) and `locale`.
 
 <details>
 <summary>Sample Response (click to expand)</summary>
 
 ```json
 {
-  "recently_reviewed_companies": [
+  "count": 5,
+  "results": [
     {
-      "company_id": "5af07609bc10b9000120735a",
-      "name": "Surfshark",
-      "domain": "surfshark.com",
-      "link": "https://www.trustpilot.com/review/surfshark.com",
-      "logo": null,
-      "reviews": 29798,
-      "rating": 4.3,
-      "rating_stars_to_show": 4.5,
-      "is_most_relevant": false,
-      "categories": [
-        {
-          "category_id": "vpn_service",
-          "category_name": "VPN Service",
-          "category_link": "https://www.trustpilot.com/categories/vpn_service"
-        },
-        {
-          "category_id": "software_company",
-          "category_name": "Software Company",
-          "category_link": "https://www.trustpilot.com/categories/software_company"
-        }
-      ]
+      "category_id": "gaming_service_provider",
+      "category_name": "Gaming service Provider",
+      "category_link": "https://www.trustpilot.com/categories/gaming_service_provider",
+      "root_category_id": "events_entertainment"
+    },
+    {
+      "category_id": "gaming",
+      "category_name": "Gaming",
+      "category_link": "https://www.trustpilot.com/categories/gaming",
+      "root_category_id": "events_entertainment"
     }
-  ],
-  "category": {
-    "category_id": "software_company",
-    "category_name": "Software Company",
-    "category_link": "https://www.trustpilot.com/categories/software_company",
-    "category_level": "bottom",
-    "parent_category": "internet_software",
-    "company_count": 26501,
-    "child_categories": []
-  }
+  ]
 }
 ```
 
@@ -811,225 +685,30 @@ print(response.json())
 ### Newest Companies in Category
 
 ```
-GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/categories/new-companies
+GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/categories/new-companies?category_id=software_company
 ```
 
-List companies most recently added to a category.
-
-#### Parameters
-
-| Parameter | Required | Default | Description |
-|-----------|----------|---------|-------------|
-| `category_id` | Yes | — | Category ID. |
-| `locale` | No | `en-US` | Trustpilot locale code. |
-
-#### Example
-
-```python
-import requests
-
-response = requests.get(
-    "https://trustpilot-scraper-api.omkar.cloud/trustpilot/categories/new-companies",
-    params={"category_id": "clothing_store"},
-    headers={"API-Key": "YOUR_API_KEY"}
-)
-
-print(response.json())
-```
-
-#### Response
-
-<details>
-<summary>Sample Response (click to expand)</summary>
-
-```json
-{
-  "newest_companies": [],
-  "category": {
-    "category_id": "clothing_store",
-    "category_name": "Clothing Store",
-    "category_link": "https://www.trustpilot.com/categories/clothing_store",
-    "category_level": "bottom",
-    "parent_category": "clothing_underwear",
-    "company_count": 22264,
-    "child_categories": []
-  }
-}
-```
-
-</details>
+Companies most recently added to a category. Takes `category_id` (required) and `locale`.
 
 ---
 
-### Reviewer Reviews
+### Recently Reviewed Companies in Category
 
 ```
-GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/reviewers/reviews
+GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/categories/recently-reviewed-companies?category_id=software_company
 ```
 
-Get every review written by a specific reviewer, paginated. Each review carries the full company context.
-
-#### Parameters
-
-| Parameter | Required | Default | Description |
-|-----------|----------|---------|-------------|
-| `reviewer_id` | Yes | — | Unique reviewer ID (e.g. `5415d9df00006400018a6f6c`). |
-| `page` | No | `1` | Page number (20 reviews per page). |
-| `locale` | No | `en-US` | Trustpilot locale code. |
-
-#### Example
-
-```python
-import requests
-
-response = requests.get(
-    "https://trustpilot-scraper-api.omkar.cloud/trustpilot/reviewers/reviews",
-    params={"reviewer_id": "5415d9df00006400018a6f6c"},
-    headers={"API-Key": "YOUR_API_KEY"}
-)
-
-print(response.json())
-```
-
-#### Response
-
-<details>
-<summary>Sample Response (click to expand)</summary>
-
-```json
-{
-  "count": 46,
-  "per_page": 20,
-  "current_page": 1,
-  "total_pages": 3,
-  "next": "https://trustpilot-scraper-api.omkar.cloud/trustpilot/reviewers/reviews?reviewer_id=5415d9df00006400018a6f6c&page=2",
-  "previous": null,
-  "reviews": [
-    {
-      "review_id": "69faa320fad7b347c8823ab4",
-      "review_link": "https://www.trustpilot.com/reviews/69faa320fad7b347c8823ab4",
-      "title": "Disgusting treatment",
-      "text": "Hi Trader Joe's Team, I wanted to raise a complaint about a recent experience at one of your San Francisco stores...",
-      "rating": 1,
-      "language": "en",
-      "is_verified": false,
-      "is_pending": false,
-      "source": "Organic",
-      "published_at_date": "2026-05-06T04:10:40.000Z",
-      "experience_date": "2026-05-06T00:00:00.000Z",
-      "likes_count": 0,
-      "company_reply": null,
-      "company_reply_date": null,
-      "company": {
-        "company_id": "5ae22514270ddd0001984483",
-        "company_name": "Trader Joe's",
-        "domain": "www.traderjoes.com",
-        "company_link": "https://www.trustpilot.com/review/www.traderjoes.com",
-        "reviews_on_this_company": 1
-      }
-    }
-  ],
-  "reviewer": {
-    "reviewer_id": "5415d9df00006400018a6f6c",
-    "profile_link": "https://www.trustpilot.com/users/5415d9df00006400018a6f6c",
-    "name": "Stuart Penfold",
-    "country_code": "GB",
-    "is_verified": false,
-    "avatar_url": "https://user-images.trustpilot.com/5415d9df00006400018a6f6c/73x73.png",
-    "total_reviews": 46,
-    "total_reads_count": 10295,
-    "total_likes_count": 21
-  }
-}
-```
-
-</details>
+Companies in a category sorted by most recent reviews. Takes `category_id` (required) and `locale`.
 
 ---
 
-### Reviewer Details
-
-```
-GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/reviewers/details
-```
-
-Get a reviewer's profile (name, country, total reviews, reads, likes, verification status) without their reviews.
-
-#### Parameters
-
-| Parameter | Required | Default | Description |
-|-----------|----------|---------|-------------|
-| `reviewer_id` | Yes | — | Unique reviewer ID. |
-| `locale` | No | `en-US` | Trustpilot locale code. |
-
-#### Example
-
-```python
-import requests
-
-response = requests.get(
-    "https://trustpilot-scraper-api.omkar.cloud/trustpilot/reviewers/details",
-    params={"reviewer_id": "5415d9df00006400018a6f6c"},
-    headers={"API-Key": "YOUR_API_KEY"}
-)
-
-print(response.json())
-```
-
-#### Response
-
-<details>
-<summary>Sample Response (click to expand)</summary>
-
-```json
-{
-  "reviewer": {
-    "reviewer_id": "5415d9df00006400018a6f6c",
-    "profile_link": "https://www.trustpilot.com/users/5415d9df00006400018a6f6c",
-    "name": "Stuart Penfold",
-    "country_code": "GB",
-    "is_verified": false,
-    "avatar_url": "https://user-images.trustpilot.com/5415d9df00006400018a6f6c/73x73.png",
-    "total_reviews": 46,
-    "total_reads_count": 10295,
-    "total_likes_count": 21
-  }
-}
-```
-
-</details>
-
----
-
-### All Products and Categories
+### All Companies and Categories
 
 ```
 GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/all-products-and-categories
 ```
 
-Returns URLs for the full datasets — all 1.6M+ company profiles and 3.6K+ categories on Trustpilot — as downloadable JSON. Updated monthly on the 16th. Perfect for bulk enrichment, building lookup tables, or seeding a database.
-
-#### Parameters
-
-No parameters required.
-
-#### Example
-
-```python
-import requests
-
-response = requests.get(
-    "https://trustpilot-scraper-api.omkar.cloud/trustpilot/all-products-and-categories",
-    headers={"API-Key": "YOUR_API_KEY"}
-)
-
-print(response.json())
-```
-
-#### Response
-
-<details>
-<summary>Sample Response (click to expand)</summary>
+Returns URLs for the full datasets — all [1.6M+ company profiles](https://rpi-api-assets.s3.amazonaws.com/products.json) and [3.6K+ categories](https://rpi-api-assets.s3.amazonaws.com/categories.json) on Trustpilot — as downloadable JSON, updated monthly on the 16th. No parameters.
 
 ```json
 {
@@ -1038,40 +717,44 @@ print(response.json())
 }
 ```
 
-</details>
+---
 
 ### Supported Locales
 
 `da-DK`, `de-AT`, `de-CH`, `de-DE`, `en-AU`, `en-CA`, `en-GB`, `en-IE`, `en-NZ`, `en-US`, `es-ES`, `fi-FI`, `fr-BE`, `fr-FR`, `it-IT`, `ja-JP`, `nb-NO`, `nl-BE`, `nl-NL`, `pl-PL`, `pt-BR`, `pt-PT`, `sv-SE`
 
-## Error Handling
+## Pricing
 
-```python
-response = requests.get(
-    "https://trustpilot-scraper-api.omkar.cloud/trustpilot/companies/search",
-    params={"query": "porkbun"},
-    headers={"API-Key": "YOUR_API_KEY"}
-)
+| Plan | Price | Requests/Month |
+|------|-------|----------------|
+| Free | $0 | 200 |
+| Starter | $16 | 20,000 |
+| Grow | $48 | 100,000 |
+| Scale | $148 | 400,000 |
 
-if response.status_code == 200:
-    data = response.json()
-elif response.status_code == 401:
-    # Invalid API key
-    pass
-elif response.status_code == 429:
-    # Rate limit exceeded
-    pass
-```
+1 API call = 1 request
+
+Free Plan Available — [create your API key →](https://www.omkar.cloud/auth/sign-up?redirect=/api-key&utm_source=github&utm_medium=cpc&utm_content=pricing-signup). No credit card for the free tier.
+
+## Trustpilot Dataset Downloads
+
+The **All Companies and Categories** endpoint returns download links for the full directories — [1.6M+ company profiles](https://rpi-api-assets.s3.amazonaws.com/products.json) and [3.6K+ categories](https://rpi-api-assets.s3.amazonaws.com/categories.json) as JSON files, refreshed monthly on the 16th. Perfect for bulk enrichment, building lookup tables, or seeding a database.
 
 ## FAQs
 
-### How accurate is the data?
+### Can I try the API before signing up?
 
-Data is pulled from Trustpilot in real time. Every API call fetches live data — not cached or stale results. Ratings, review counts, replies, and verification flags reflect what's on Trustpilot right now.
+Yes. The playground runs live requests in your browser — free, no account, no API key. [Try it in the Playground →](https://www.omkar.cloud/tools/trustpilot-scraper-api/playground?utm_source=github&utm_medium=cpc&utm_content=faq)
+
+### How does the API find company emails, phone numbers, and social profiles?
+
+Trustpilot lists at most one email and one phone per company. We go further: the company's website is crawled by our open-source **[Website Email Contact Scraper](https://github.com/omkarcloud/website-email-contact-scraper)**, and every email, phone number, social profile, and technology it finds comes back as `website_contacts`, each with the source pages and an `is_likely_official` flag. Control the crawl depth with `website_contacts_crawl_mode` (`homepage` default, `deep`, or `off`).
+
+Want the same contact extraction for any website, free? **[Get the Website Email Contact Scraper on GitHub →](https://github.com/omkarcloud/website-email-contact-scraper)**
 
 ### Can I get every review for a company?
 
-Yes. The Company Reviews endpoint is fully paginated. 20 reviews per page, with a `next` link that walks you through every single review on the company's Trustpilot profile — whether they have 50 or 500,000.
+Yes. The Company Reviews endpoint is fully paginated at 20 reviews per page, with a `next` link that walks you through the company's reviews. Trustpilot itself serves at most 10 pages per filter combination — when you paginate past that, we automatically combine multiple filters (stars, language, dates, verified, replies, sort) behind the scenes and keep serving fresh reviews, giving you more reviews than Trustpilot provides on its own.
 
 Combine `rating_is`, `date_range`, `lang`, `verified_only`, and `has_company_reply` to slice exactly what you need.
 
@@ -1081,25 +764,49 @@ Yes. Pass the `locale` parameter — `en-GB`, `de-DE`, `fr-FR`, `ja-JP`, `pt-BR`
 
 ### How do I find a category ID or reviewer ID?
 
-For **category IDs**: use `/categories/search` with a keyword, or grab the slug from any Trustpilot category URL (`https://www.trustpilot.com/categories/software_company` → `software_company`).
+For **category IDs**: use Category Search with a keyword, or grab the slug from any Trustpilot category URL (`https://www.trustpilot.com/categories/software_company` → `software_company`).
 
 For **reviewer IDs**: take the last segment of any Trustpilot user URL (`https://www.trustpilot.com/users/5415d9df00006400018a6f6c` → `5415d9df00006400018a6f6c`).
 
-For bulk work, hit `/all-products-and-categories` to download every company and category ID on Trustpilot as a single JSON file.
+For bulk work, hit **All Companies and Categories** to download every company and category on Trustpilot as a single JSON file.
 
-## Rate Limits
+### How fresh is the data?
 
-| Plan | Price | Requests/Month |
-|------|-------|----------------|
-| Free | $0 | 200 |
-| Starter | $16 | 20,000 |
-| Grow | $48 | 100,000 |
-| Scale | $148 | 400,000 |
+Data is pulled from Trustpilot in real time. Every API call fetches live data — not cached or stale results. Ratings, review counts, replies, and verification flags reflect what's on Trustpilot right now.
 
-## Questions? We have answers.
+### Will I get blocked or need proxies?
 
-Reach out anytime. We will solve your query within 1 working day.
+No. We handle the scraping infrastructure — you call a normal REST API and never touch Trustpilot directly, so there are no proxies, headless browsers, or CAPTCHAs on your side.
+
+### Can I pass a link instead of a domain?
+
+Yes. Company endpoints accept either a bare domain (`porkbun.com`) or the full Trustpilot review link (`https://www.trustpilot.com/review/porkbun.com`). Use whichever you have.
+
+## More Review-Data Scrapers: Google Maps, Capterra & G2
+
+- **[Google Maps Scraper (3,100+ GitHub Stars)](https://github.com/omkarcloud/google-maps-scraper)** — need tens of thousands of leads? Type a niche and a city ("dentists in New York") and get every matching business as a ready-to-call lead list — name, address, phone, website, emails, rating, and reviews. The free tier alone pulls up to 100K leads a month, enough to run your entire outreach pipeline on $0.
+
+- **[Website Email Contact Scraper](https://github.com/omkarcloud/website-email-contact-scraper)** — the same contact engine this API uses, free and open source: point it at any website and get every email, phone number, and social profile on it, each with source pages and an official/unofficial flag.
+
+- **[G2 Scraper API](https://github.com/omkarcloud/g2-scraper)** — the same clean JSON, pointed at G2: product details, ratings, pricing plans, and each product's AI-found website with contacts, for 240,975 products across 2,227 categories.
+
+- **[Capterra Scraper API](https://github.com/omkarcloud/capterra-scraper)** — 5-dimension rating breakdowns, pricing plans, integrations, pros/cons for 108,726 Capterra products.
+
+## Support
+
+Built by developers, for developers — when you reach out, you talk to the engineers who built the API, not a support script. Message us anytime and we'll solve your query within 1 working day.
+
 
 [![Contact Us on WhatsApp about Trustpilot Scraper](https://raw.githubusercontent.com/omkarcloud/assets/master/images/whatsapp-us.png)](https://api.whatsapp.com/send?phone=918178804274&text=I%20have%20a%20question%20about%20the%20Trustpilot%20Scraper%20API.)
 
-[![Contact Us on Email about Trustpilot Scraper](https://raw.githubusercontent.com/omkarcloud/assets/master/images/ask-on-email.png)](mailto:happy.to.help@omkar.cloud?subject=Trustpilot%20Scraper%20API%20Question)
+Email: [happy.to.help@omkar.cloud](mailto:happy.to.help@omkar.cloud?subject=Trustpilot%20Scraper%20API%20Question)
+
+[![Email Us about Trustpilot Scraper](https://raw.githubusercontent.com/omkarcloud/assets/master/images/ask-on-email.png)](mailto:happy.to.help@omkar.cloud?subject=Trustpilot%20Scraper%20API%20Question)
+
+## Love It? Star It! ⭐
+
+From one developer to another: If the Trustpilot Scraper API saved you time, please [star the repo](https://github.com/omkarcloud/trustpilot-scraper).
+
+Here's why it matters: most developers judge a scraper by its stars before trying it. Your star helps the next developer — someone deciding whether the Trustpilot data here is real and reliable — try it with confidence.
+
+It takes only 1 second, and means the world to me.
