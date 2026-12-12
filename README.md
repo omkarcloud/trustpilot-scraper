@@ -22,11 +22,11 @@
 
 Trustpilot Scraper turns any of Trustpilot's [1.6M+ company profiles](https://rpi-api-assets.s3.amazonaws.com/products.json) into clean JSON, pulled live — no blocks, no proxies to manage. Search companies by keyword, get full profiles with rating distributions, paginate every review, browse categories, and pull a reviewer's full history — all via one API.
 
-Every company profile also comes with the contacts found on its website — emails, phone numbers, social profiles, and the technologies it runs — crawled by our open-source [Website Email Contact Scraper](https://github.com/omkarcloud/website-email-contact-scraper). Trustpilot lists at most one email and one phone per company; the contact crawl typically finds far more, each with source pages and an official/unofficial flag.
+Add `website_contacts_crawl_mode=homepage` and every company profile also comes with the contacts found on its website — emails, phone numbers, social profiles, and the technologies it runs — crawled by our open-source [Website Email Contact Scraper](https://github.com/omkarcloud/website-email-contact-scraper). Trustpilot lists at most one email and one phone per company; the contact crawl typically finds far more, each with source pages and an official/unofficial flag.
 
 For reviews, Trustpilot itself stops serving them after page 10 — when you paginate past that, we automatically combine multiple filters (stars, language, dates, verified, replies) behind the scenes to keep the reviews coming, giving you more reviews than Trustpilot provides on its own.
 
-- **Rated Excellent — 4.6 based on 25 reviews** on [Trustpilot](https://www.trustpilot.com/review/omkar.cloud). Our open source work is sponsored by [1000+ devs on GitHub](https://github.com/sponsors/omkarcloud).
+- **Rated Excellent — 4.7 based on 37 reviews** on [Trustpilot](https://www.trustpilot.com/review/omkar.cloud). Our open source work is sponsored by [1000+ devs on GitHub](https://github.com/sponsors/omkarcloud).
 
 [![Try the Trustpilot Scraper API in the live playground — free, no signup](https://img.shields.io/badge/%E2%96%B6%20Playground-Run%20a%20live%20request%2C%20free-brightgreen?style=for-the-badge)](https://www.omkar.cloud/tools/trustpilot-scraper-api/playground?utm_source=github&utm_medium=cpc&utm_content=badge)
 
@@ -41,7 +41,7 @@ The same scraper is also available on **Apify** and **RapidAPI**:
 One request to the company details API:
 
 ```
-GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/companies/details?domain=porkbun.com
+GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/companies/details?domain=porkbun.com&website_contacts_crawl_mode=homepage
 ```
 
 ```json
@@ -113,7 +113,7 @@ GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/companies/details?doma
 
 *Trimmed for readability — the full response has 40+ fields including similar companies, review language distribution, verification flags, reply stats, and the latest reviews. See the [sample response](#company-details) in the API reference.*
 
-The `email` and `phone` fields are all Trustpilot itself lists. `website_contacts` goes further: we crawl the company's website with our open-source **[Website Email Contact Scraper](https://github.com/omkarcloud/website-email-contact-scraper)** and return every email, phone number, social profile, and technology found on it.
+The `email` and `phone` fields are all Trustpilot itself lists. `website_contacts` goes further: with `website_contacts_crawl_mode` set, we crawl the company's website with our open-source **[Website Email Contact Scraper](https://github.com/omkarcloud/website-email-contact-scraper)** and return every email, phone number, social profile, and technology found on it.
 
 **[Run this exact request in the Playground — no signup, no key →](https://www.omkar.cloud/tools/trustpilot-scraper-api/playground?utm_source=github&utm_medium=cpc&utm_content=example)**
 
@@ -129,7 +129,7 @@ import requests
 # Scrape a Trustpilot company profile with website contacts
 response = requests.get(
     "https://trustpilot-scraper-api.omkar.cloud/trustpilot/companies/details",
-    params={"domain": "porkbun.com"},
+    params={"domain": "porkbun.com", "website_contacts_crawl_mode": "homepage"},
     headers={"API-Key": "YOUR_API_KEY"}
 )
 
@@ -145,18 +145,19 @@ All endpoints are GET requests against `https://trustpilot-scraper-api.omkar.clo
 ▶ [Try it live in the Playground →](https://www.omkar.cloud/tools/trustpilot-scraper-api/playground?utm_source=github&utm_medium=cpc&utm_content=endpoint-details)
 
 ```
-GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/companies/details?domain=porkbun.com
+GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/companies/details?domain=porkbun.com&website_contacts_crawl_mode=homepage
 ```
 
-Full company profile by domain — plus the contacts found on the company's website.
+Full company profile by domain — plus, on request, the contacts found on the company's website.
 
 | Parameter | Required | Default | Description |
 |-----------|----------|---------|-------------|
 | `domain` | Yes | — | Company website domain (e.g. `porkbun.com`) or Trustpilot review link. |
-| `website_contacts_crawl_mode` | No | `homepage` | Contact-enrichment crawl depth: `homepage` (scan the website's homepage), `deep` (also crawl its top contact-like pages — contact, about, careers, blog), or `off` (skip the crawl and omit `website_contacts`). |
+| `website_contacts_crawl_mode` | No | `off` | Contact-enrichment crawl depth: `off` (no crawl, no `website_contacts`), `homepage` (scan the website's homepage), or `deep` (also crawl its top contact-like pages — contact, about, careers, blog). |
 | `locale` | No | `en-US` | Trustpilot locale code. |
+| `refresh` | No | `false` | Set `true` to skip the cache and read the data live from Trustpilot. See [How fresh is the data?](#how-fresh-is-the-data) |
 
-Returns 40+ fields: the company's website and its contacts (`website_contacts`), rating distribution, AI review summary, category rankings, similar companies, review language distribution, verification flags, reply stats, and the latest reviews.
+Returns 40+ fields: the company's website and, when `website_contacts_crawl_mode` is set, its contacts (`website_contacts`), rating distribution, AI review summary, category rankings, similar companies, review language distribution, verification flags, reply stats, and the latest reviews.
 
 <details>
 <summary>Sample Response (click to expand)</summary>
@@ -327,6 +328,7 @@ Search companies by keyword with optional filters.
 | `min_rating` | No | — | Minimum rating: `3`, `4`, `4.5`. |
 | `claimed_only` | No | — | Set `true` to return only claimed profiles. |
 | `locale` | No | `en-US` | Trustpilot locale code (e.g. `en-GB`, `de-DE`). |
+| `refresh` | No | `false` | Set `true` to skip the cache and read the data live from Trustpilot. See [How fresh is the data?](#how-fresh-is-the-data) |
 
 <details>
 <summary>Sample Response (click to expand)</summary>
@@ -393,6 +395,7 @@ Paginate every review on a company's profile with filters. Trustpilot itself ser
 | `rating_is` | No | — | Filter by rating (comma-separated), e.g. `4,5`. |
 | `lang` | No | — | Filter by review language (e.g. `en`, `es`). |
 | `locale` | No | `en-US` | Trustpilot locale code. |
+| `refresh` | No | `false` | Set `true` to skip the cache and read the data live from Trustpilot. See [How fresh is the data?](#how-fresh-is-the-data) Not applied past page 10. |
 
 <details>
 <summary>Sample Response (click to expand)</summary>
@@ -748,7 +751,7 @@ Yes. The playground runs live requests in your browser — free, no account, no 
 
 ### How does the API find company emails, phone numbers, and social profiles?
 
-Trustpilot lists at most one email and one phone per company. We go further: the company's website is crawled by our open-source **[Website Email Contact Scraper](https://github.com/omkarcloud/website-email-contact-scraper)**, and every email, phone number, social profile, and technology it finds comes back as `website_contacts`, each with the source pages and an `is_likely_official` flag. Control the crawl depth with `website_contacts_crawl_mode` (`homepage` default, `deep`, or `off`).
+Trustpilot lists at most one email and one phone per company. We go further: set `website_contacts_crawl_mode` and the company's website is crawled by our open-source **[Website Email Contact Scraper](https://github.com/omkarcloud/website-email-contact-scraper)**, and every email, phone number, social profile, and technology it finds comes back as `website_contacts`, each with the source pages and an `is_likely_official` flag. Pick the crawl depth with `website_contacts_crawl_mode`: `homepage` or `deep` (default `off`: no crawl).
 
 Want the same contact extraction for any website, free? **[Get the Website Email Contact Scraper on GitHub →](https://github.com/omkarcloud/website-email-contact-scraper)**
 
@@ -772,7 +775,23 @@ For bulk work, hit **All Companies and Categories** to download every company an
 
 ### How fresh is the data?
 
-Data is pulled from Trustpilot in real time. Every API call fetches live data — not cached or stale results. Ratings, review counts, replies, and verification flags reflect what's on Trustpilot right now.
+Responses are cached, so a repeated call comes back fast. How long depends on the endpoint:
+
+| Endpoint | Cached for |
+|----------|------------|
+| Company Details, Company Reviews | By the company's review count: 1,000 or more reviews → 1 day · 200–999 → 3 days · 50–199 → 7 days · 10–49 → 14 days · under 10 → 30 days. A Company Reviews call with a filter (`query`, `rating_is`, `date_range`, `lang`, `verified_only`, `has_company_reply`) → 1 day |
+| Category Details | 1 day |
+| Reviewer Details, Reviewer Reviews | 7 days |
+| Company Search, Category Search | 30 days |
+| Companies by Category, Newest Companies, Recently Reviewed Companies | Not cached |
+
+Need the newest data? Add `refresh=true` to the call:
+
+```
+GET https://trustpilot-scraper-api.omkar.cloud/trustpilot/companies/details?domain=porkbun.com&refresh=true
+```
+
+It skips the cache and reads Trustpilot at that moment, and later calls get the fresh data too. A `refresh=true` call counts as one request, like any other call. Company Reviews past page 10 do not take it.
 
 ### Will I get blocked or need proxies?
 
@@ -797,7 +816,7 @@ Yes. Company endpoints accept either a bare domain (`porkbun.com`) or the full T
 Built by developers, for developers — when you reach out, you talk to the engineers who built the API, not a support script. Message us anytime and we'll solve your query within 1 working day.
 
 
-[![Contact Us on WhatsApp about Trustpilot Scraper](https://raw.githubusercontent.com/omkarcloud/assets/master/images/whatsapp-us.png)](https://api.whatsapp.com/send?phone=918178804274&text=I%20have%20a%20question%20about%20the%20Trustpilot%20Scraper%20API.)
+[![Contact Us on WhatsApp about Trustpilot Scraper](https://raw.githubusercontent.com/omkarcloud/assets/master/images/whatsapp-us.png)](https://www.omkar.cloud/l/trustpilot-scraper-github-whatsapp)
 
 Email: [happy.to.help@omkar.cloud](mailto:happy.to.help@omkar.cloud?subject=Trustpilot%20Scraper%20API%20Question)
 
