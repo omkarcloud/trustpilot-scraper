@@ -32,9 +32,9 @@ For reviews, Trustpilot itself stops serving them after page 10 — when you pag
 
 [![Free Plan: 200 requests per month](https://img.shields.io/badge/Free%20tier-200%20requests%2Fmonth-blue?style=for-the-badge)](#pricing)
 
-The same scraper is also available on **Apify** and **RapidAPI**:
+The same scraper is also available on **Apify**:
 
-[![Run on Apify](https://img.shields.io/badge/Run%20on-Apify-blue)](https://apify.com/omkar-cloud/trustpilot-scraper) [![Run on RapidAPI](https://img.shields.io/badge/Run%20on-RapidAPI-blue?logo=rapidapi)](https://rapidapi.com/pradeepbardiya13/api/trustpilot-scraper)
+[![Run on Apify](https://img.shields.io/badge/Run%20on-Apify-blue)](https://apify.com/omkar-cloud/trustpilot-scraper)
 
 ## Example: Trustpilot Company Data in One Request
 
